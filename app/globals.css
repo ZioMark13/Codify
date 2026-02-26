@@ -1,0 +1,822 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ────────────────────────────────────── */
+:root {
+  /* Shadcn base tokens — light */
+  --background: 28 45% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 15 88% 56%;
+  --primary-foreground: 20 24% 96%;
+  --secondary: 25 30% 92%;
+  --secondary-foreground: 222 47% 18%;
+  --muted: 30 22% 93%;
+  --muted-foreground: 220 15% 40%;
+  --accent: 188 85% 42%;
+  --accent-foreground: 210 40% 98%;
+  --border: 24 25% 86%;
+  --input: 24 25% 86%;
+  --ring: 15 88% 56%;
+  --radius: 0.8rem;
+
+  /* VSCode palette — light */
+  --vsc-titlebar: 228 20% 95%;
+  --vsc-activity: 225 16% 92%;
+  --vsc-sidebar: 225 20% 96%;
+  --vsc-sidebar-header: 228 20% 90%;
+  --vsc-editor: 0 0% 100%;
+  --vsc-editor-gutter: 225 20% 97%;
+  --vsc-terminal: 228 20% 95%;
+  --vsc-statusbar: 210 80% 40%;
+  --vsc-tab-active: 0 0% 100%;
+  --vsc-tab-inactive: 225 20% 93%;
+  --vsc-tab-border: 210 80% 50%;
+  --vsc-divider: 225 16% 85%;
+  --vsc-text-dim: 225 10% 50%;
+  --vsc-text-active: 225 20% 15%;
+  --vsc-highlight: 220 100% 60%;
+  --vsc-activity-active: 225 20% 15%;
+  --vsc-activity-inactive: 225 10% 55%;
+}
+
+.dark {
+  /* Shadcn base tokens — dark */
+  --background: 220 17% 9%;
+  --foreground: 32 33% 95%;
+  --card: 223 18% 11%;
+  --card-foreground: 32 33% 95%;
+  --primary: 18 90% 58%;
+  --primary-foreground: 222 47% 10%;
+  --secondary: 222 14% 19%;
+  --secondary-foreground: 32 33% 95%;
+  --muted: 222 14% 19%;
+  --muted-foreground: 215 16% 55%;
+  --accent: 188 85% 44%;
+  --accent-foreground: 210 40% 98%;
+  --border: 220 11% 18%;
+  --input: 220 11% 24%;
+  --ring: 18 90% 58%;
+
+  /* VSCode palette — dark */
+  --vsc-titlebar: 220 17% 7%;
+  --vsc-activity: 220 17% 8%;
+  --vsc-sidebar: 220 16% 10%;
+  --vsc-sidebar-header: 220 17% 8%;
+  --vsc-editor: 220 15% 12%;
+  --vsc-editor-gutter: 220 15% 10%;
+  --vsc-terminal: 220 17% 8%;
+  --vsc-statusbar: 210 80% 36%;
+  --vsc-tab-active: 220 15% 12%;
+  --vsc-tab-inactive: 220 17% 9%;
+  --vsc-tab-border: 220 80% 50%;
+  --vsc-divider: 220 11% 17%;
+  --vsc-text-dim: 215 16% 45%;
+  --vsc-text-active: 0 0% 88%;
+  --vsc-highlight: 220 100% 66%;
+  --vsc-activity-active: 0 0% 85%;
+  --vsc-activity-inactive: 220 10% 50%;
+}
+
+* {
+  @apply border-border;
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── VSCode root layout ──────────────────────────────── */
+.vscode-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+/* ── Title bar ───────────────────────────────────────── */
+.vscode-titlebar {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  min-height: 30px;
+  background: hsl(var(--vsc-titlebar));
+  border-bottom: 1px solid hsl(var(--vsc-divider));
+  padding: 0 12px;
+  gap: 16px;
+  user-select: none;
+  -webkit-app-region: drag;
+  position: relative;
+  z-index: 100;
+}
+
+.titlebar-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.titlebar-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.titlebar-menus {
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-menu-item {
+  padding: 2px 8px;
+  font-size: 12px;
+  color: hsl(var(--vsc-text-dim));
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.1s, color 0.1s;
+}
+
+.titlebar-menu-item:hover {
+  background: hsl(var(--vsc-divider));
+  color: hsl(var(--vsc-text-active));
+}
+
+.titlebar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: hsl(var(--vsc-editor));
+  border: 1px solid hsl(var(--vsc-divider));
+  border-radius: 4px;
+  padding: 3px 14px;
+  font-size: 12px;
+  color: hsl(var(--vsc-text-dim));
+  min-width: 280px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.titlebar-search:hover {
+  border-color: hsl(var(--vsc-highlight) / 0.5);
+}
+
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+/* ── Main body ───────────────────────────────────────── */
+.vscode-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Activity bar ────────────────────────────────────── */
+.vscode-activity-bar {
+  width: 48px;
+  min-width: 48px;
+  background: hsl(var(--vsc-activity));
+  border-right: 1px solid hsl(var(--vsc-divider));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  gap: 0;
+}
+
+.activity-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.activity-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 4px;
+}
+
+.activity-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--vsc-activity-inactive));
+  cursor: pointer;
+  border: none;
+  background: none;
+  position: relative;
+  transition: color 0.15s;
+}
+
+.activity-icon:hover {
+  color: hsl(var(--vsc-text-active));
+}
+
+.activity-icon--active {
+  color: hsl(var(--vsc-activity-active));
+}
+
+.activity-icon--active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: hsl(var(--vsc-statusbar));
+  border-radius: 0 2px 2px 0;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.vscode-sidebar {
+  width: 230px;
+  min-width: 180px;
+  background: hsl(var(--vsc-sidebar));
+  border-right: 1px solid hsl(var(--vsc-divider));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: hsl(var(--vsc-text-dim));
+  background: hsl(var(--vsc-sidebar-header));
+  border-bottom: 1px solid hsl(var(--vsc-divider));
+  text-transform: uppercase;
+}
+
+.sidebar-section {
+  padding: 4px 0;
+  border-bottom: 1px solid hsl(var(--vsc-divider) / 0.5);
+}
+
+.sidebar-section--info {
+  margin-top: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid hsl(var(--vsc-divider));
+  border-bottom: none;
+}
+
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: hsl(var(--vsc-text-active));
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.sidebar-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 24px;
+  font-size: 13px;
+  color: hsl(var(--vsc-text-dim));
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.1s, color 0.1s;
+}
+
+.sidebar-file:hover {
+  background: hsl(var(--vsc-divider) / 0.6);
+  color: hsl(var(--vsc-text-active));
+}
+
+.sidebar-file--active {
+  background: hsl(var(--vsc-highlight) / 0.15);
+  color: hsl(var(--vsc-text-active));
+}
+
+.sidebar-controls {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-select {
+  height: 26px !important;
+  font-size: 12px !important;
+  background: hsl(var(--vsc-editor)) !important;
+  border-color: hsl(var(--vsc-divider)) !important;
+}
+
+.sidebar-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: hsl(var(--vsc-text-active));
+  background: hsl(var(--vsc-divider) / 0.5);
+  border: 1px solid hsl(var(--vsc-divider));
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  width: 100%;
+}
+
+.sidebar-action-btn:hover:not(:disabled) {
+  background: hsl(var(--vsc-divider));
+  border-color: hsl(var(--vsc-highlight) / 0.4);
+}
+
+.sidebar-action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sidebar-action-btn--primary {
+  background: hsl(var(--primary) / 0.15);
+  border-color: hsl(var(--primary) / 0.4);
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+.sidebar-action-btn--primary:hover:not(:disabled) {
+  background: hsl(var(--primary) / 0.25);
+  border-color: hsl(var(--primary) / 0.7);
+}
+
+.sidebar-action-btn--primary:disabled {
+  opacity: 0.4;
+}
+
+.sidebar-info-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: hsl(var(--vsc-text-dim));
+}
+
+/* ── Main editor area ────────────────────────────────── */
+.vscode-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: hsl(var(--vsc-editor));
+}
+
+.editor-group {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 4px 1fr;
+  overflow: hidden;
+}
+
+.editor-pane-wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.editor-divider {
+  background: hsl(var(--vsc-divider));
+  cursor: col-resize;
+  transition: background 0.15s;
+}
+
+.editor-divider:hover {
+  background: hsl(var(--vsc-highlight) / 0.5);
+}
+
+/* ── Editor shell ─────────────────────────────────────── */
+.editor-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: hsl(var(--vsc-editor));
+}
+
+.editor-shell--focused .editor-tabs {
+  border-bottom-color: transparent;
+}
+
+/* ── Tab bar ─────────────────────────────────────────── */
+.editor-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 35px;
+  background: hsl(var(--vsc-tab-inactive));
+  border-bottom: 1px solid hsl(var(--vsc-divider));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.editor-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: hsl(var(--vsc-text-dim));
+  cursor: pointer;
+  border-right: 1px solid hsl(var(--vsc-divider));
+  white-space: nowrap;
+  position: relative;
+  min-width: 120px;
+  transition: color 0.1s;
+}
+
+.editor-tab:hover {
+  color: hsl(var(--vsc-text-active));
+  background: hsl(var(--vsc-divider) / 0.3);
+}
+
+.editor-tab--active {
+  background: hsl(var(--vsc-tab-active));
+  color: hsl(var(--vsc-text-active));
+}
+
+.editor-tab--active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: hsl(var(--vsc-tab-border));
+}
+
+.editor-tab--error::after {
+  background: hsl(0 80% 60%);
+}
+
+.editor-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.editor-tab-name {
+  flex: 1;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.editor-tab-close {
+  font-size: 14px;
+  line-height: 1;
+  color: hsl(var(--vsc-text-dim));
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.editor-tab:hover .editor-tab-close {
+  opacity: 1;
+}
+
+.editor-tabs-spacer {
+  flex: 1;
+}
+
+.editor-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+.editor-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: hsl(var(--vsc-text-dim));
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.editor-tab-icon:hover {
+  background: hsl(var(--vsc-divider));
+  color: hsl(var(--vsc-text-active));
+}
+
+/* ── Breadcrumb ──────────────────────────────────────── */
+.editor-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 14px;
+  height: 24px;
+  font-size: 12px;
+  color: hsl(var(--vsc-text-dim));
+  background: hsl(var(--vsc-editor));
+  border-bottom: 1px solid hsl(var(--vsc-divider) / 0.5);
+}
+
+.editor-breadcrumb-sep {
+  color: hsl(var(--vsc-text-dim) / 0.5);
+}
+
+.editor-breadcrumb-active {
+  color: hsl(var(--vsc-text-active));
+}
+
+/* ── Code body ───────────────────────────────────────── */
+.editor-body {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.editor-gutter {
+  overflow: hidden;
+  background: hsl(var(--vsc-editor-gutter));
+  border-right: 1px solid hsl(var(--vsc-divider) / 0.4);
+  color: hsl(var(--vsc-text-dim));
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6rem;
+  padding: 12px 10px 12px 0;
+  text-align: right;
+  user-select: none;
+  scrollbar-width: none;
+}
+
+.editor-gutter::-webkit-scrollbar {
+  display: none;
+}
+
+.editor-gutter-line {
+  line-height: 1.6rem;
+  transition: color 0.1s;
+}
+
+.editor-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: hsl(var(--vsc-text-active));
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6rem;
+  tab-size: 2;
+  padding: 12px 14px;
+  caret-color: hsl(var(--vsc-highlight));
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--vsc-divider)) transparent;
+}
+
+.editor-textarea::placeholder {
+  color: hsl(var(--vsc-text-dim) / 0.45);
+}
+
+.editor-textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-textarea::-webkit-scrollbar-thumb {
+  background: hsl(var(--vsc-divider));
+  border-radius: 4px;
+}
+
+/* ── Mini status ─────────────────────────────────────── */
+.editor-mini-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 22px;
+  font-size: 11px;
+  color: hsl(var(--vsc-text-dim));
+  background: hsl(var(--vsc-editor-gutter));
+  border-top: 1px solid hsl(var(--vsc-divider) / 0.5);
+}
+
+/* ── Error pane ──────────────────────────────────────── */
+.error-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: hsl(var(--vsc-editor));
+}
+
+.error-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+}
+
+.error-icon {
+  font-size: 32px;
+  color: hsl(0 80% 60%);
+  line-height: 1;
+}
+
+.error-message {
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: hsl(0 80% 68%);
+  background: hsl(0 80% 50% / 0.08);
+  border: 1px solid hsl(0 80% 50% / 0.2);
+  border-radius: 6px;
+  padding: 16px 20px;
+  max-width: 480px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error-hint {
+  font-size: 12px;
+  color: hsl(var(--vsc-text-dim));
+}
+
+/* ── Terminal ────────────────────────────────────────── */
+.vscode-terminal {
+  height: 100px;
+  min-height: 80px;
+  background: hsl(var(--vsc-terminal));
+  border-top: 1px solid hsl(var(--vsc-divider));
+}
+
+.terminal-tabs {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  background: hsl(var(--vsc-sidebar-header));
+  border-bottom: 1px solid hsl(var(--vsc-divider));
+  padding: 0 12px;
+  gap: 4px;
+}
+
+.terminal-tab {
+  padding: 2px 12px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: hsl(var(--vsc-text-dim));
+  cursor: pointer;
+  border-radius: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.1s;
+}
+
+.terminal-tab:hover {
+  color: hsl(var(--vsc-text-active));
+}
+
+.terminal-tab--active {
+  color: hsl(var(--vsc-text-active));
+  border-bottom-color: hsl(var(--vsc-statusbar));
+}
+
+.terminal-body {
+  padding: 8px 16px;
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, monospace;
+  font-size: 12.5px;
+  color: hsl(var(--vsc-text-dim));
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+
+.terminal-prompt {
+  color: hsl(120 60% 55%);
+  white-space: nowrap;
+}
+
+.terminal-text {
+  color: hsl(var(--vsc-text-active));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Status bar ──────────────────────────────────────── */
+.vscode-statusbar {
+  height: 22px;
+  min-height: 22px;
+  background: hsl(var(--vsc-statusbar));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 12px;
+  color: hsl(0 0% 100% / 0.9);
+}
+
+.statusbar-left,
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.statusbar-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  height: 22px;
+  cursor: pointer;
+  transition: background 0.1s;
+  white-space: nowrap;
+}
+
+.statusbar-item:hover {
+  background: hsl(0 0% 100% / 0.15);
+}
+
+.statusbar-item--branch {
+  background: hsl(0 0% 0% / 0.15);
+  font-weight: 500;
+}
+
+.statusbar-item--lang {
+  font-weight: 600;
+}
+
+/* ── Scrollbar global ────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--vsc-divider)) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--vsc-divider));
+  border-radius: 4px;
+}
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Utility ─────────────────────────────────────────── */
+.shadow-glow {
+  box-shadow: 0 0 0 1px hsl(var(--border)), 0 4px 32px -4px hsl(var(--primary) / 0.12);
+}
